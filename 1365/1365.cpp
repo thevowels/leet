@@ -1,11 +1,14 @@
-class Solution {
-public:
-    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {
-        
-        int control = *std::max_element(candies.begin(), candies.end()) - extraCandies;
-        std::vector<bool> result(candies.size());
-        std::transform(candies.begin(), candies.end(), result.begin(), [control](int x) {return x >= control;});
-        return result;
+    class Solution {
+    public:
+        vector<int> smallerNumbersThanCurrent(vector<int>& nums) {
+            std::vector<int> result(nums.size());
 
-    }
-};
+            for(int i = 0; i < nums.size(); i++)
+            {
+                int curr = nums[i];
+
+                result[i] = std::count_if(nums.begin(), nums.end(), [curr](int x) {return x < curr;});
+            }
+            return result;
+        }
+    };

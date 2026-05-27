@@ -1,7 +1,11 @@
 public class Solution {
-    public IList<bool> KidsWithCandies(int[] candies, int extraCandies) {
-        int control = candies.Max() - extraCandies;
-        List<bool> ret = candies.Select(x => x >= control).ToList();
-        return ret;
+    public int[] SmallerNumbersThanCurrent(int[] nums) {
+        int[] result = new int[nums.Length];
+
+        for(int i = 0 ; i < nums.Length; i++)
+        {
+            result[i] = nums.Count(x => x < nums[i]);
+        }
+        return result;
     }
 }
